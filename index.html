@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>DEAR DANE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#121212;--panel2:#191919;--line:#303030;--red:#c91f35;--red2:#8d1426;--bone:#f4f0ed;--blood:#e0455a;--mute:#929092;--green:#71c69a;--amber:#ff6679;--font:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--head:'Black Han Sans','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% -20%,#381017 0,transparent 45%),var(--bg);color:var(--bone);font-family:var(--font);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #454040;background:#282525;color:#fff;font-weight:800;border-radius:7px;padding:.7rem 1rem;transition:.18s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3a2024;padding:8px 0 20px;margin-bottom:26px}
+.brand{font:42px var(--head);letter-spacing:2px;text-shadow:0 3px 24px #9f1d32}.brand span{color:var(--red)}
+.tagline{font-size:10px;letter-spacing:3px;color:#a9a0a0}.status{font-size:11px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px}
+.hero{text-align:center;padding:10px 0 30px}.eyebrow{color:#e34a5e;font-size:11px;letter-spacing:5px;font-weight:900}
+.hero h1{font:clamp(54px,10vw,100px)/1 var(--head);margin:12px 0 10px;letter-spacing:4px}.hero h1 span{color:var(--red)}
+.hero p{color:#aaa;font-size:13px;letter-spacing:1px;margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panel{background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 15px 45px #0008}
+.panel h2{font:23px var(--head);margin:0 0 15px;letter-spacing:1px;color:var(--bone)}
+.panel h2:before{content:'';display:inline-block;width:4px;height:19px;background:var(--red);margin-right:10px;vertical-align:-2px}
+.field,input,select{width:100%;background:#080808;border:1px solid #393939;color:#fff;padding:13px;border-radius:6px;outline:none;margin-bottom:9px}
+.field:focus,input:focus,select:focus{border-color:var(--red)}
+#play,#mk,#startBtn{background:var(--red);border-color:var(--red)}
+#play{width:100%;font:26px var(--head);letter-spacing:6px;padding:.9rem;margin-bottom:12px}
+#mk{width:100%;margin-bottom:9px}
+.joinrow{display:grid;grid-template-columns:1fr auto;gap:8px}.joinrow input{margin:0;text-align:center;letter-spacing:.2em}
+.muted{color:var(--mute);font-size:12px;margin-top:10px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #292929;font-size:13px}.li:last-child{border:0}
+#room{margin-top:6px}
+.roomhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.code{font:34px var(--head);letter-spacing:5px;color:#ff6679;margin-right:12px}#count{border:1px solid #543039;color:#e98b98;border-radius:99px;padding:5px 10px;font-size:11px}
+.hrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hrow select{width:auto;margin:0}
+#timer{text-align:center;font:34px var(--head);color:#ff6679;margin:6px 0}
+#banner{text-align:center;color:#ef8794;letter-spacing:2px;margin-bottom:8px}
+#role{text-align:center;font:30px var(--head);margin:10px 0 4px}
+#desc{text-align:center;color:#d2bfc1;font-size:13px;line-height:1.7;max-width:62ch;margin:0 auto 12px;background:linear-gradient(130deg,#2a1016,#121010);border:1px solid #6d2230;border-radius:10px;padding:12px 16px}
+#power{display:flex;gap:8px;justify-content:center;margin-bottom:12px}#power select{width:auto;margin:0}
+#evil{color:var(--mute);font-size:11px;text-align:center;margin-bottom:10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slot{min-height:88px;border:1px solid #303030;background:#0e0e0e;border-radius:8px;padding:.7rem;display:grid;gap:.35rem;align-content:space-between}
+.slot.empty{background:transparent;border-style:dashed;border-color:#262626}.slot.host{border-color:var(--red)}.slot.dead{opacity:.45}
+.slot b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{color:#ff6679;font-size:.78rem}.real{color:var(--mute);font-size:.78rem}
+.acts{display:flex;gap:.3rem;flex-wrap:wrap}.acts button{padding:.2rem .5rem;font-size:.75rem}.acts .kick{color:#ef8794;border-color:#8c2635;background:transparent}
+input[type=range]{padding:0;height:1rem;margin:0;accent-color:var(--red);border:0}
+footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+#deadBtn{background:transparent;border-color:#8c2635;color:#ef8794}
+#muteBtn[aria-pressed="true"]{background:var(--red2);border-color:var(--red)}
+.foot{text-align:center;color:#555;font-size:10px;letter-spacing:2px;margin-top:30px}
+#card{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;padding:1rem}
+#card .cd{font:clamp(3rem,14vw,7rem) var(--head);color:#e11d2e}
+#card .box{border:1px solid #5a1a22;padding:1rem 1.2rem;max-width:62ch;color:var(--bone);display:grid;gap:.4rem;background:#0b0506}
+#card .mn{font:1.8rem var(--head);color:#e11d2e}
+#zomb{position:fixed;inset:0;z-index:60;background:#000;color:#e11d2e;display:grid;place-content:center;font:1.6rem var(--head);text-align:center;padding:1rem}
+#toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b0d10;border:1px solid #6d2230;padding:.7rem 1.1rem;border-radius:8px;z-index:70;max-width:90vw}
+@media(max-width:760px){.wrap{padding:14px 13px 50px}.grid{grid-template-columns:1fr}.brand{font-size:34px}.panel{padding:16px}}
+
+
+button.red{background:var(--red);border-color:var(--red)}button.big{padding:1rem;font-size:1.05rem}
+.narrow{max-width:460px;margin:0 auto;display:grid;gap:10px;align-content:start}.narrow.wide{max-width:760px}
+.narrow h2{margin:0 0 4px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.narrow input{margin:0}
+.rk{display:grid;grid-template-columns:3rem 1fr auto auto auto;gap:10px;font-size:13px}.rk span:first-child{color:#df5365;font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.sub2{border:1px solid #303030;border-radius:10px;padding:12px;background:#0d0d0d}.sub2 h3{margin:0 0 8px;font:18px var(--head)}
+#mm{width:100%;aspect-ratio:1;background:#0b0b0b;border:1px solid #303030;border-radius:8px;display:block}
+#chatlog{height:240px;overflow:auto;background:#080808;border:1px solid #303030;border-radius:8px;padding:8px;font-size:13px;line-height:1.5}.msg.dm{color:#e98b98;opacity:.8}
+.chatrow{display:flex;gap:6px;margin-top:6px}.chatrow input{margin:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.row2{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.row2 select{width:auto;margin:0}
+#roleIco{display:block;margin:6px auto;width:56px;height:56px;border-radius:8px}.slot{position:relative}.slot .ico{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:4px}.icobig{display:block;width:84px;height:84px;margin:0 auto;border-radius:10px}
+#mm{cursor:pointer}#mapfull{position:fixed;inset:0;z-index:55;background:#000e;display:grid;place-content:center;justify-items:center;gap:10px;padding:10px}
+#mmf{width:min(92vw,84vh);aspect-ratio:1;background:#0b0b0b;border:1px solid #303030;border-radius:10px}
+#choice{position:fixed;inset:0;z-index:65;background:#000e;display:grid;place-content:center;padding:1rem}#choice .box{border:1px solid #6d2230;background:#0b0506;border-radius:12px;padding:1.4rem;max-width:380px;text-align:center;display:grid;gap:12px}
+#myst{text-align:center;font-weight:800;margin-bottom:8px;color:#7bd88f}#titleBox .hrow{flex-wrap:wrap}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-content:center;justify-items:center}
+#intro.hidden{display:none}
+#introImg{max-width:82vw;max-height:58vh;opacity:0;will-change:opacity,transform;filter:drop-shadow(0 0 28px #0009)}
+#introTap{position:absolute;inset:0;display:grid;place-content:center;color:#e11d2e;font:900 1.4rem var(--font);letter-spacing:.2em;animation:pulse 1.6s ease-in-out infinite;cursor:pointer}
+@keyframes pulse{50%{opacity:.35}}
+#introSkip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:transparent;border-color:#444;color:#aaa;z-index:2}
+#flash{position:fixed;inset:0;z-index:110;background:#fff;opacity:0;pointer-events:none}#flash.go{animation:fl .9s ease-out}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+#musicBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:90;padding:.35rem .6rem;background:#150a0c;border-color:#3a2024}#musicBtn.off{opacity:.45;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div id="intro"><button id="introSkip" class="hidden">건너뛰기</button><div id="introTap">화면을 터치해서 시작</div><img id="introImg" alt=""></div><div id="flash"></div>
+<button id="musicBtn" aria-label="배경음악 켜기/끄기">♪</button>
+<div class="wrap">
+<header class="top"><div><div class="brand">DEAR <span>DANE</span></div><div class="tagline">버림받은 자들의 처절한 몸부림</div></div><div class="status"><span class="dot"></span>SERVER READY</div></header>
+
+<section id="auth">
+  <div class="hero"><div class="eyebrow">총체적난국</div><h1>DEAR <span>DANE</span></h1><p>당신의 영원한 지옥에 오신 걸 환영합니다</p></div>
+  <div class="panel narrow"><h2>환영합니다</h2><p class="muted" style="margin:0">Dear Dane에 입장하려면 로그인하거나 회원가입을 해주세요.</p>
+    <div class="duo"><button id="btnLogin" class="red">로그인</button><button id="btnSignup">회원가입</button></div></div>
+</section>
+<section id="login" class="hidden"><div class="panel narrow"><h2 id="lgTitle">로그인</h2>
+  <input id="realIn" maxlength="10" placeholder="실명" aria-label="실명"><input id="keyIn" class="hidden" type="password" placeholder="개발자 키" aria-label="개발자 키">
+  <button id="lgNext" class="red">다음</button><button data-to="auth">뒤로</button></div></section>
+<section id="lobby" class="hidden"><div class="hero" style="padding-top:0"><h1 style="font-size:clamp(40px,8vw,70px)">LOBBY</h1></div>
+  <div class="panel narrow"><h2>로비</h2><div class="muted" id="who" style="margin:0"></div>
+    <button id="goPlay" class="red big">플레이</button><button id="goRank" class="big">랭킹</button><button id="goStats" class="big">전적</button><button id="goTA" class="big hidden">칭호 관리 (개발자)</button><button id="logout">로그아웃</button></div></section>
+<section id="playmenu" class="hidden"><div class="panel narrow"><h2>플레이</h2><button id="goJoin" class="red big">방 참가</button><button id="goCreate" class="big">방 생성</button><button data-to="lobby">뒤로</button></div></section>
+<section id="joinbox" class="hidden"><div class="panel narrow"><h2>방 참가</h2>
+  <input id="jcode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="방 번호 4자리" aria-label="방 번호"><button id="jnext" class="red">다음</button>
+  <div id="jstep2" class="hidden narrow" style="max-width:none"><input id="jnick" maxlength="12" placeholder="닉네임" aria-label="닉네임"><button id="jenter" class="red">입장</button></div>
+  <div class="muted">공개 방 (코드를 입력해야 입장)</div><div id="list"></div><button data-to="playmenu">뒤로</button></div></section>
+<section id="createbox" class="hidden"><div class="panel narrow"><h2>방 생성</h2>
+  <input id="cnick" maxlength="12" placeholder="닉네임" aria-label="닉네임"><button id="center" class="red">방 생성</button><button data-to="playmenu">뒤로</button></div></section>
+<section id="rankbox" class="hidden"><div class="panel narrow wide"><h2>랭킹</h2><div id="rankList"></div><button data-to="lobby">뒤로</button></div></section>
+<section id="titleadmin" class="hidden"><div class="panel narrow"><h2>칭호 관리</h2><div class="muted">원하는 칭호를 만들어 계정에 부여하고, 부여한 칭호는 전적 화면에서 장착할 수 있어요.</div>
+  <select id="taAcct" aria-label="계정"></select><input id="taTitle" maxlength="12" placeholder="칭호 이름 (최대 12자)" aria-label="칭호">
+  <div class="duo"><button id="taGive" class="red">부여</button><button id="taTake">회수</button></div><button data-to="lobby">뒤로</button></div></section>
+<section id="statsbox" class="hidden"><div class="panel narrow"><h2>내 전적</h2><div id="statsList"></div><h2 style="margin-top:14px">내 칭호</h2><div id="titleBox"></div><button data-to="lobby">뒤로</button></div></section>
+
+<section id="room" class="panel hidden">
+  <div class="roomhead">
+    <div><span class="code" id="code"></span><span id="count"></span></div>
+    <div class="hrow"><select id="modeSel" aria-label="모드"></select><button id="copyBtn">코드 복사</button></div>
+  </div>
+  <div id="timer" class="hidden"></div><div id="banner" class="hidden"></div>
+  <img id="roleIco" class="hidden" src="/emblem.jpg" alt=""><div id="role" class="hidden"></div><div id="desc" class="hidden"></div><div id="myst" class="hidden"></div>
+  <div id="power" class="hidden"><select id="tgt" aria-label="대상"></select><button id="pwBtn">능력 사용</button></div>
+  <div id="catchrow" class="row2 hidden"><select id="ctgt" aria-label="잡은 사람"></select><button id="catchBtn">잡았다 (사망 확인)</button></div>
+  <div id="devst" class="row2 hidden"><select id="stTgt" aria-label="대상"></select><select id="stKind" aria-label="상태"><option value="poison">독</option><option value="slow">감속</option><option value="haste">쾌속</option><option value="clear">상태 해제</option></select><input id="stSec" value="30" inputmode="numeric" style="width:70px;margin:0" aria-label="초"><button id="stBtn">적용 (개발자)</button></div>
+  <div id="rezrow" class="row2 hidden"><select id="rtgt" aria-label="부활 대상"></select><button id="rezBtn">부활시키기</button></div>
+  <div id="evil"></div>
+  <div id="grid"></div>
+  <div class="two">
+    <div class="sub2"><h3>미니맵</h3><canvas id="mm" width="360" height="360" aria-label="미니맵"></canvas><div class="muted" id="mmnote"></div></div>
+    <div class="sub2"><h3>채팅</h3><div id="chatlog"></div><div class="chatrow"><input id="chatin" maxlength="200" placeholder="메시지 입력" aria-label="메시지"><button id="chatBtn">전송</button></div></div>
+  </div>
+  <footer>
+    <button id="muteBtn" aria-pressed="false">마이크 끄기</button>
+    <button id="startBtn" class="hidden">게임 시작</button>
+    <button id="deadBtn" class="hidden">사망</button>
+    <button id="eyeBtn" class="hidden">사신의 눈</button>
+    <select id="fenceSel" class="hidden" aria-label="경계 반경"><option value="0">경계 없음</option><option value="100">반경 100m</option><option value="150">반경 150m</option><option value="200">반경 200m</option><option value="300">반경 300m</option></select><button id="fenceBtn" class="hidden">경계선 설정 (내 위치 중심)</button>
+    <button id="botBtn" class="hidden">AI 봇 추가</button>
+    <button id="unbotBtn" class="hidden">봇 모두 제거</button>
+    <button id="leaveBtn">나가기</button>
+  </footer>
+</section>
+<div class="foot">DEAR DANE</div>
+</div>
+<div id="card" class="hidden"></div>
+<div id="mapfull" class="hidden"><canvas id="mmf" width="720" height="720" aria-label="전체 지도"></canvas><button id="mapclose">닫기</button></div>
+<div id="choice" class="hidden"><div class="box"><h2 style="margin:0">배신 또는 죽음</h2><p class="muted">죽음을 고르면 그대로 죽고, 배신을 고르면 뛰지 못하는 킬러가 됩니다.</p><div class="hrow" style="justify-content:center"><button id="chBetray" class="red">배신</button><button id="chDie">죽음</button></div></div></div>
+<div id="zomb" class="hidden">산송장 상태 — 움직이거나 소통할 수 없습니다</div>
+<div id="toast" class="hidden" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+
+const $ = (id) => document.getElementById(id);
+const socket = io();
+const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+let me = '', room = null, role = null, local = null, cards = {}, off = 0, vol = {};
+const conns = new Map();
+const el = (tg, cls, txt) => { const x = document.createElement(tg); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; };
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 3500); }
+socket.on('toast', toast); socket.on('notice', toast);
+const scr = ['auth', 'login', 'lobby', 'playmenu', 'joinbox', 'createbox', 'rankbox', 'statsbox', 'titleadmin', 'room'];
+const show = (n) => scr.forEach((x) => $(x).classList.toggle('hidden', x !== n));
+let acct = null, lgMode = 'login', pendingCode = '';
+const rowEl = (cells) => { const d = el('div', 'li rk'); cells.forEach((c) => d.append(el('span', '', c))); return d; };
+
+/* ---------- 로그인 · 회원가입 (실명) ---------- */
+function enterLobby(a) { acct = a; try { localStorage.setItem('acct', a.real); } catch {} $('who').textContent = a.real + (a.title ? ' (' + a.title + ')' : '') + (a.dev ? ' · 개발자' : ''); $('goTA').classList.toggle('hidden', !a.dev); show('lobby'); }
+function auth(real, mode, key, quiet) {
+  socket.emit('auth', { real, mode, key }, (res) => {
+    if (res.ok) { if (key) try { sessionStorage.setItem('dk', key); } catch {} return enterLobby(res.acct); }
+    if (res.needKey) { $('keyIn').classList.remove('hidden'); $('realIn').value = real; lgMode = mode; show('login'); }
+    if (!quiet || res.needKey) toast(res.error);
+  });
+}
+$('btnLogin').onclick = () => { lgMode = 'login'; $('lgTitle').textContent = '로그인'; show('login'); };
+$('btnSignup').onclick = () => { lgMode = 'signup'; $('lgTitle').textContent = '회원가입'; show('login'); };
+$('lgNext').onclick = () => { const r = $('realIn').value.trim(); if (!r) return toast('실명을 입력하세요.'); auth(r, lgMode, $('keyIn').value.trim()); };
+$('realIn').onkeydown = (e) => e.key === 'Enter' && $('lgNext').click();
+document.querySelectorAll('[data-to]').forEach((b) => { b.onclick = () => show(b.dataset.to); });
+socket.on('connect', () => { let r = '', k = ''; try { r = localStorage.getItem('acct') || ''; k = sessionStorage.getItem('dk') || ''; } catch {} if (r && !room) auth(r, 'login', k, true); });
+$('logout').onclick = () => { acct = null; try { localStorage.removeItem('acct'); sessionStorage.removeItem('dk'); } catch {} socket.emit('logout'); show('auth'); };
+
+/* ---------- 로비: 플레이 · 랭킹 · 전적 ---------- */
+$('goPlay').onclick = () => show('playmenu');
+$('goCreate').onclick = () => show('createbox');
+$('goJoin').onclick = () => { $('jcode').value = ''; $('jstep2').classList.add('hidden'); show('joinbox'); socket.emit('list', (l) => $('list').replaceChildren(...(l.length ? l.map((r) => el('div', 'li', r.host + ' · ' + r.n + '/24 · ' + (r.started ? '게임 중' : '대기 중'))) : [el('div', 'li', '열린 방이 없습니다.')]))); };
+$('goRank').onclick = () => { show('rankbox'); socket.emit('rank', (l) => $('rankList').replaceChildren(...(l.length ? [rowEl(['순위', '실명', '킬러 승', '생존자 승', '킬']), ...l.map((x, i) => rowEl([(i + 1) + '위', x.real, x.kw, x.sw, x.kills]))] : [el('div', 'li', '아직 기록이 없습니다.')]))); };
+$('goStats').onclick = () => { show('statsbox'); socket.emit('mystats', (s) => { if (!s) return; const h = Math.floor(s.sec / 3600), m = Math.floor((s.sec % 3600) / 60); renderTitles(s); $('statsList').replaceChildren(...[['총 플레이 시간', h + '시간 ' + m + '분'], ['킬러 승', s.kw + '회'], ['생존자 승', s.sw + '회'], ['랭킹', s.rank ? s.rank + '위 / ' + s.total + '명' : '-'], ['킬', s.kills + '킬']].map(([a, b]) => { const d = el('div', 'li'); d.append(el('span', '', a), el('b', '', b)); return d; })); }); };
+$('jcode').oninput = (e) => { e.target.value = e.target.value.replace(/\D/g, ''); };
+$('jnext').onclick = () => { const c = $('jcode').value.trim(); if (!/^\d{4}$/.test(c)) return toast('방 코드는 4자리 숫자입니다.'); socket.emit('peek', c, (r) => { if (!r.ok) return toast(r.error); pendingCode = c; $('jstep2').classList.remove('hidden'); $('jnick').focus(); }); };
+$('jenter').onclick = () => { const n = $('jnick').value.trim(); if (!n) return toast('닉네임을 입력하세요.'); enterRoom('join', pendingCode, n); };
+$('center').onclick = () => { const n = $('cnick').value.trim(); if (!n) return toast('닉네임을 입력하세요.'); enterRoom('create', null, n); };
+show('auth');
+
+/* ---------- 입장/퇴장 ---------- */
+async function mic() {
+  if (local) return;
+  try { local = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { toast('마이크를 쓸 수 없어 듣기만 가능합니다. (' + (e && e.name) + ')'); }
+}
+async function enterRoom(kind, code, nick) {
+  await mic(); startGps();
+  socket.emit(kind, { code, name: nick }, (res) => {
+    if (!res.ok) return toast(res.error);
+    me = res.you; res.peers.forEach((id) => connect(id, true)); // 새로 들어온 사람이 먼저 연결 요청
+  });
+}
+function exitRoom() {
+  conns.forEach((_, id) => drop(id));
+  if (local) { local.getTracks().forEach((t) => t.stop()); local = null; }
+  room = null; role = null; cards = {}; me = '';
+  $('card').classList.add('hidden'); show('lobby'); stopGps(); $('chatlog').replaceChildren();
+}
+$('leaveBtn').onclick = () => { socket.emit('leave'); exitRoom(); };
+socket.on('kicked', () => { exitRoom(); toast('방장에 의해 퇴장되었습니다.'); });
+socket.on('role', (r) => { role = r; render(); });
+socket.on('card', ({ from, t }) => { cards[from] = t; render(); });
+socket.on('ended', (d) => { role = null; cards = {}; toast('게임 종료! ' + (d.side === 'k' ? '킬러 승리' : d.side === 's' ? '생존자 승리' : '중지') + (d.names && d.names.length ? ' — ' + d.names.join(', ') : '')); });
+socket.on('room', (v) => {
+  room = v; off = v.now - Date.now();
+  const ids = new Set(v.players.map((p) => p.id));
+  [...conns.keys()].forEach((id) => !ids.has(id) && drop(id));
+  render();
+});
+
+/* ---------- 화면 ---------- */
+const nameOf = (id) => String(((room.players.find((p) => p.id === id)) || {}).name || '?');
+function render() {
+  if (!room) return;
+  show('room');
+  if (!room.started) { role = null; cards = {}; }
+  const host = room.host === me || !!(acct && acct.dev), mp = room.players.find((p) => p.id === me) || {}, dead = !!mp.dead, gag = !!(role && role.t === '군기반장');
+  $('code').textContent = room.code; $('zomb').classList.toggle('hidden', !mp.zb); $('count').textContent = room.players.length + ' / ' + room.max + '명';
+  const sel = $('modeSel');
+  if (sel.options.length !== room.modes.length + 1) { sel.replaceChildren(el('option', '', '랜덤'), ...room.modes.map((m) => { const o = el('option', '', m); o.value = m; return o; })); sel.options[0].value = '랜덤'; }
+  sel.classList.toggle('hidden', !host || room.started);
+  $('startBtn').classList.toggle('hidden', !host); $('startBtn').textContent = room.started ? '게임 중지' : '게임 시작';
+  $('botBtn').classList.toggle('hidden', !(acct && acct.dev) || room.started); $('unbotBtn').classList.toggle('hidden', !(acct && acct.dev) || room.started);
+  $('deadBtn').classList.toggle('hidden', !(room.started && role && (!role.k || room.mode === '레이드') && !dead));
+  $('banner').textContent = '게임 시작! 모드: ' + (room.mode || ''); $('banner').classList.toggle('hidden', !room.started);
+  $('evil').textContent = '악의 순위: ' + room.players.filter((p) => !p.bot).sort((a, b) => b.e - a.e).slice(0, 5).map((p) => p.name + ' ' + p.e).join(' > ');
+  const showK = !!(role && room.ks.length);
+  $('role').classList.toggle('hidden', !role); $('desc').classList.toggle('hidden', !role);
+  if (role) {
+    const mates = (showK ? room.ks : []).filter((id) => id !== me).map(nameOf);
+    $('role').textContent = '내 역할: ' + (role.k && !/^(킬러|산나비)/.test(role.t) ? '킬러 · ' : '') + role.t + (mates.length ? (role.k ? ' (동료 킬러: ' : ' (킬러: ') + mates.join(', ') + ')' : '');
+    $('role').style.color = role.k ? 'var(--blood)' : 'var(--bone)';
+    $('desc').textContent = (role.d || '') + (role.jobs ? '  ·  존재하는 생존자 직업: ' + role.jobs.join(', ') : '');
+  }
+  // 산나비 모드: 송소령 / 백대령 능력 사용
+  const AB = { '아키': 1, '키라': 1, 'L': 1, '감제이': 1, '백사헌': 1, '다키': 1, '나오야': 0, '아이소': 0, '마키마': 2 }; // 1 대상 필요 / 0 대상 없음 / 2 선택
+  const sn = room.mode === '산나비';
+  const pw = !!(room.started && role && !dead && !mp.zb && ((sn && ['송소령', '백대령'].includes(role.t)) || (!sn && role.t in AB)));
+  $('power').classList.toggle('hidden', !pw);
+  if (pw) {
+    const opts = room.players.filter((p) => p.id !== me && !p.dead && !(AB[role.t] === 1 && role.t !== '아키' && room.ks.includes(p.id))), key = role.t + opts.map((p) => p.id).join();
+    if ($('tgt').dataset.k !== key) { $('tgt').dataset.k = key; $('tgt').replaceChildren(...(!sn && AB[role.t] !== 1 ? [Object.assign(el('option', '', '대상 없음'), { value: '' })] : []), ...opts.map((p) => { const o = el('option', '', p.name); o.value = p.id; return o; })); }
+  }
+  const g = $('grid'); g.replaceChildren();
+  for (let i = 0; i < room.max; i++) {
+    const p = room.players[i], d = el('div', 'slot' + (p ? '' : ' empty') + (p && p.id === room.host ? ' host' : '') + (p && p.dead ? ' dead' : ''));
+    if (p) {
+      const tag = (t, c) => { const x = el('span', 'tag', t); if (c) x.style.color = c; d.append(x); };
+      d.append(el('b', '', p.name + (p.id === me ? ' (나)' : '') + (p.hm ? ' 🔇' : '')));
+      if (p.real) d.append(el('span', 'real', p.real));
+      if (p.dead) tag('사망' + (cards[p.id] ? ' · ' + cards[p.id] : ''));
+      if (p.pub) tag('공개 직업: ' + p.pub);
+      Object.entries(p.sx || {}).forEach(([k, u]) => tag(SN[k] + (u === -1 ? '' : ' ' + Math.max(0, Math.ceil((u - (Date.now() + off)) / 1000)) + '초'), SC[k])); // 상태 이상
+      { const jt = p.pub || (role && role.sj && role.sj[p.id]); if (ICO.includes(jt)) d.append(Object.assign(el('img', 'ico'), { src: '/emblem.jpg' })); }
+      if (role && role.sj && role.sj[p.id]) tag('직업: ' + role.sj[p.id]);
+      if (showK && room.ks.includes(p.id)) tag('킬러', 'var(--blood)');
+      if (p.id === room.host) tag('방장');
+      if (host && p.id !== me) {
+        const a = el('div', 'acts');
+        const b = (t, f, c) => { const x = el('button', c || '', t); x.onclick = f; a.append(x); };
+        if (!p.bot && p.id !== room.host) b('위임', () => socket.emit('transfer', p.id));
+        if (!p.bot) b(p.hm ? '음소거 해제' : '음소거', () => socket.emit('hmute', p.id));
+        if (acct && acct.dev && room.started && !p.dead) b('사망', () => socket.emit('devkill', p.id));
+        b('강퇴', () => socket.emit('kick', p.id), 'kick');
+        d.append(a);
+      }
+      if (p.id !== me && !p.bot) { // 사람마다 다른 음량
+        const r = el('input'); r.type = 'range'; r.min = 0; r.max = 1; r.step = 0.1; r.value = vol[p.id] == null ? 1 : vol[p.id]; r.title = '음량'; r.setAttribute('aria-label', p.name + ' 음량');
+        r.oninput = () => { vol[p.id] = +r.value; const c = conns.get(p.id); if (c) c.audio.volume = vol[p.id]; };
+        d.append(r);
+      }
+    }
+    g.append(d);
+  }
+  // 마이크: 방장 음소거·군기반장·직접 끄기면 송신 차단 (사망자는 사망자 전용 룸에서 대화 가능)
+  if (local) local.getAudioTracks().forEach((t) => { t.enabled = !mp.hm && !mp.zb && !gag && $('muteBtn').getAttribute('aria-pressed') !== 'true'; });
+  // 듣기: 킬러는 킬러만, 생존자는 생존자만, 산나비는 전원. 살아 있는 사람은 사망자 소리를 못 들음. 사망자는 모두 들음
+  const open = room.mode === '산나비';
+  conns.forEach((c, id) => {
+    const p = room.players.find((x) => x.id === id) || {};
+    const other = !open && role && role.ks.includes(id) !== !!role.k;
+    c.audio.muted = !!(p.hm || mp.zb || (!dead && (other || p.dead)));
+    c.audio.volume = vol[id] == null ? 1 : vol[id];
+  });
+  $('eyeBtn').classList.toggle('hidden', !(room.started && role && role.t === '키라' && !room.eye && !dead));
+  $('catchrow').classList.toggle('hidden', !(room.started && role && role.k && !dead));
+  if (role && role.k) fillSel($('ctgt'), room.players.filter((p) => p.id !== me && !p.dead && !room.ks.includes(p.id)));
+  const rz = !!(rezReady && role && role.t === '메르시' && dead); $('rezrow').classList.toggle('hidden', !rz);
+  if (rz) fillSel($('rtgt'), room.players.filter((p) => p.dead && p.id !== me && !room.ks.includes(p.id)));
+  $('fenceSel').classList.toggle('hidden', !host); $('fenceBtn').classList.toggle('hidden', !host);
+  $('roleIco').classList.toggle('hidden', !(role && ICO.includes(role.t)));
+  const ms = Object.entries(mp.sx || {}); $('myst').classList.toggle('hidden', !ms.length);
+  $('myst').textContent = '상태 이상: ' + ms.map(([k, u]) => SN[k] + '(' + SD[k] + ')' + (u === -1 ? '' : ' ' + Math.max(0, Math.ceil((u - (Date.now() + off)) / 1000)) + '초')).join(', ');
+  $('devst').classList.toggle('hidden', !(acct && acct.dev)); if (acct && acct.dev) fillSel($('stTgt'), room.players);
+  redraw();
+  tick();
+}
+$('eyeBtn').onclick = () => socket.emit('eye');
+$('startBtn').onclick = () => socket.emit('start', $('modeSel').value);
+$('botBtn').onclick = () => socket.emit('addbot'); $('unbotBtn').onclick = () => socket.emit('rmbot');
+$('pwBtn').onclick = () => { const sn = room.mode === '산나비'; if (sn || AB1()) { if (!$('tgt').value) return toast('대상을 고르세요.'); } socket.emit(sn ? 'power' : 'ab', $('tgt').value); };
+const AB1 = () => ['아키', '키라', 'L', '감제이', '백사헌', '다키'].includes(role && role.t);
+$('copyBtn').onclick = async () => { try { await navigator.clipboard.writeText(room.code); toast('방 코드를 복사했습니다.'); } catch { toast('방 코드: ' + room.code); } };
+$('muteBtn').onclick = () => {
+  if (!local) return toast('마이크가 연결되어 있지 않습니다.');
+  const mp = room && room.players.find((p) => p.id === me);
+  if ((mp && mp.hm) || (role && role.t === '군기반장')) return toast('지금은 마이크를 쓸 수 없습니다.');
+  const t = local.getAudioTracks()[0]; t.enabled = !t.enabled;
+  $('muteBtn').setAttribute('aria-pressed', String(!t.enabled)); $('muteBtn').textContent = t.enabled ? '마이크 끄기' : '마이크 켜기';
+};
+const resetDead = () => { delete $('deadBtn').dataset.sure; $('deadBtn').textContent = '사망'; };
+$('deadBtn').onclick = () => {
+  if (!$('deadBtn').dataset.sure) { $('deadBtn').dataset.sure = '1'; $('deadBtn').textContent = '정말 사망 처리할까요? 한 번 더 누르세요'; setTimeout(resetDead, 3000); return; }
+  resetDead(); socket.emit('die');
+};
+
+/* ---------- 타이머 · 준비 시간 카드 ---------- */
+function tick() {
+  const t = $('timer'), c = $('card');
+  if (!room || !room.started) { t.classList.add('hidden'); c.classList.add('hidden'); return; }
+  const e = (Date.now() + off - room.go) / 1000, lim = room.S * 30 + 30 + room.players.reduce((x, p) => x + (p.dead ? (p.tb == null ? 30 : p.tb) : 0), 0), tot = room.eye ? Math.max(180, Math.floor((30 + lim) / 2)) : 30 + lim;
+  const f = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  t.textContent = e < 30 ? '준비 시간 ' + f(30 - e) : e < tot ? '제한 시간 ' + f(tot - e) : '시간 종료!';
+  t.classList.remove('hidden');
+  const show = !!(role && e < 30);
+  c.classList.toggle('hidden', !show);
+  if (!show) return;
+  if (c.dataset.g !== String(room.go)) { // 화면 정중앙: 검은 배경, 모드 · 내 역할 · 이번 판 킬러 카드
+    c.dataset.g = String(room.go);
+    const box = el('div', 'box'); if (ICO.includes(role.t)) box.append(Object.assign(el('img', 'icobig'), { src: '/emblem.jpg' }));
+    box.append(el('div', 'mn', room.mode), el('div', '', room.md || ''), el('hr'), el('b', '', '내 역할: ' + role.t), el('div', '', role.d || ''));
+    (room.kinfo || []).forEach((k, i) => { if (i === 0) box.append(el('hr'), el('b', '', '이번 판 킬러')); box.append(el('div', '', k.t + ' — ' + k.d)); });
+    c.replaceChildren(el('div', 'cd', ''), box);
+  }
+  c.firstChild.textContent = Math.ceil(30 - e);
+}
+setInterval(tick, 300);
+
+/* ---------- 채팅 (음성과 같은 규칙으로 서버가 전달) ---------- */
+function sendChat() { const t = $('chatin').value.trim(); if (!t || !room) return; socket.emit('chat', t); $('chatin').value = ''; }
+$('chatBtn').onclick = sendChat; $('chatin').onkeydown = (e) => e.key === 'Enter' && sendChat();
+socket.on('chat', (m) => {
+  const d = el('div', 'msg' + (m.d ? ' dm' : '')); d.append(el('b', '', m.n + (m.d ? ' (사망)' : '') + ': '), document.createTextNode(m.t));
+  const L = $('chatlog'); L.append(d); while (L.children.length > 100) L.firstChild.remove(); L.scrollTop = L.scrollHeight;
+});
+
+/* ---------- 위치 공유 · 미니맵 (다각형으로 표시) ---------- */
+let gw = null, myLoc = null, locs = [];
+function startGps() {
+  if (gw != null) return;
+  if (!navigator.geolocation) return toast('이 기기는 위치 공유를 지원하지 않습니다.');
+  let last = 0;
+  gw = navigator.geolocation.watchPosition((p) => {
+    myLoc = { la: p.coords.latitude, lo: p.coords.longitude };
+    const n = Date.now(); if (n - last > 2000) { last = n; socket.emit('gps', myLoc); }
+  }, (e) => toast('위치 권한을 허용해 주세요. (' + e.code + ')'), { enableHighAccuracy: true, maximumAge: 2000 });
+}
+function stopGps() { if (gw != null) navigator.geolocation.clearWatch(gw); gw = null; myLoc = null; locs = []; }
+socket.on('locs', (l) => { locs = l; redraw(); });
+function poly(c, x, y, r, n, rot) { c.beginPath(); for (let i = 0; i < n; i++) { const a = rot + (i * 2 * Math.PI) / n; c[i ? 'lineTo' : 'moveTo'](x + r * Math.cos(a), y + r * Math.sin(a)); } c.closePath(); }
+/* ---------- 인트로 + 배경음악 ---------- */
+const LOGOS = ['01_oii', '02_woori', '03_baekilmong', '04_sandbox', '05_forsaken', '06_zenith', '07_mita', '08_dalmuri', '09_aec', '10_chongche', '11_noraebang'].map((n) => '/intro/' + n + '.png');
+const DROP = 15.8; // 음악이 본격적으로 시작되는 시점(초)
+LOGOS.forEach((src) => { new Image().src = src; });
+const bgm = new Audio('/bgm.mp3'); bgm.preload = 'auto';
+let introState = 'wait', t0 = 0, musicOn = true;
+try { musicOn = localStorage.getItem('music') !== 'off'; } catch {}
+$('musicBtn').classList.toggle('off', !musicOn);
+$('musicBtn').onclick = () => { musicOn = !musicOn; $('musicBtn').classList.toggle('off', !musicOn); try { localStorage.setItem('music', musicOn ? 'on' : 'off'); } catch {} if (musicOn && introState !== 'wait') bgm.play().catch(() => {}); };
+bgm.addEventListener('ended', () => { bgm.currentTime = DROP; bgm.play().catch(() => {}); }); // 이후에는 본격 구간만 반복
+function startIntro() {
+  if (introState !== 'wait') return;
+  $('introTap').classList.add('hidden'); $('introSkip').classList.remove('hidden');
+  bgm.currentTime = 0; bgm.volume = 0.8; if (musicOn) bgm.play().catch(() => {});
+  t0 = performance.now(); introState = 'play'; requestAnimationFrame(introLoop);
+}
+const introT = () => (!bgm.paused && bgm.currentTime > 0 ? bgm.currentTime : (performance.now() - t0) / 1000);
+function introLoop() {
+  if (introState !== 'play') return;
+  const t = introT(); if (t >= DROP) return finishIntro();
+  const step = DROP / LOGOS.length, i = Math.min(LOGOS.length - 1, Math.floor(t / step)), p = (t - i * step) / step, img = $('introImg');
+  if (img.dataset.i !== String(i)) { img.dataset.i = String(i); img.src = LOGOS[i]; }
+  img.style.opacity = p < 0.18 ? p / 0.18 : p > 0.82 ? (1 - p) / 0.18 : 1; img.style.transform = 'scale(' + (0.95 + 0.07 * p) + ')';
+  requestAnimationFrame(introLoop);
+}
+function finishIntro() {
+  if (introState === 'done') return; introState = 'done';
+  $('intro').classList.add('hidden'); $('flash').classList.add('go'); setTimeout(() => $('flash').classList.remove('go'), 1000);
+  if (musicOn && bgm.paused) bgm.play().catch(() => {});
+}
+$('introTap').onclick = startIntro;
+$('introSkip').onclick = () => { if (bgm.duration && bgm.currentTime < DROP) bgm.currentTime = DROP; finishIntro(); };
+setInterval(() => { // 게임 시작 전(대기방 포함)까지만 재생, 게임 중에는 서서히 끄기
+  if (introState === 'wait') return;
+  const want = musicOn && !(room && room.started), target = room ? 0.3 : 0.8;
+  if (want) { if (bgm.paused) { bgm.volume = Math.min(bgm.volume, 0.05); bgm.play().catch(() => {}); } bgm.volume = Math.min(target, bgm.volume + 0.08); if (bgm.volume > target) bgm.volume = target; }
+  else if (!bgm.paused) { bgm.volume = Math.max(0, bgm.volume - 0.1); if (bgm.volume <= 0.01) bgm.pause(); }
+}, 200);
+/* ---------- 칭호 관리 (개발자) ---------- */
+function taLoad() { socket.emit('devaccts', (l) => { const sel = $('taAcct'), cur = sel.value; sel.replaceChildren(...(l || []).map((x) => Object.assign(el('option', '', x.real + (x.titles.length ? ' · ' + x.titles.join(', ') : '')), { value: x.real }))); if (cur) sel.value = cur; }); }
+$('goTA').onclick = () => { show('titleadmin'); taLoad(); };
+const taDo = (ev) => socket.emit(ev, { real: $('taAcct').value, title: $('taTitle').value.trim() }, (r) => { toast(r && r.ok ? '완료했습니다.' : (r && r.error) || '실패했습니다.'); taLoad(); });
+$('taGive').onclick = () => taDo('devgive'); $('taTake').onclick = () => taDo('devtake');
+const SD = { poison: '능력 사용 불가', slow: '뛸 수 없음', haste: '뛸 수 있음' };
+const SN = { poison: '독', slow: '감속', haste: '쾌속' }, SC = { poison: '#7bd88f', slow: '#6fa8ff', haste: '#ffd166' };
+$('stBtn').onclick = () => socket.emit('devstatus', { id: $('stTgt').value, kind: $('stKind').value, sec: +$('stSec').value });
+setInterval(() => { if (room && room.players.some((p) => Object.values(p.sx || {}).some((u) => u !== -1))) render(); }, 1000); // 남은 시간 갱신
+function renderTitles(s) {
+  const b = $('titleBox'); b.replaceChildren();
+  if (!(s.titles || []).length) return void b.append(el('div', 'muted', '획득한 칭호가 없습니다.'));
+  b.append(el('div', 'muted', '장착한 칭호가 닉네임 옆 (괄호)에 표시됩니다. 칭호가 있으면 하나는 반드시 장착해야 해요.'));
+  const row = el('div', 'hrow');
+  s.titles.forEach((t) => { const x = el('button', t === s.title ? 'red' : '', t); x.onclick = () => socket.emit('settitle', t, (r) => { if (r && r.ok) { acct.title = t; $('who').textContent = acct.real + ' (' + t + ')' + (acct.dev ? ' · 개발자' : ''); renderTitles({ ...s, title: t }); } }); row.append(x); });
+  b.append(row);
+}
+const ICO = ['스폰', '투타임', '아주르'], emb = new Image(); emb.src = '/emblem.jpg'; emb.onload = () => redraw();
+let rezReady = false;
+const fillSel = (sel, opts) => { const key = opts.map((p) => p.id).join(); if (sel.dataset.k !== key) { sel.dataset.k = key; sel.replaceChildren(...opts.map((p) => Object.assign(el('option', '', p.name), { value: p.id }))); } };
+socket.on('choice', () => $('choice').classList.remove('hidden'));
+$('chBetray').onclick = () => { socket.emit('betray', true); $('choice').classList.add('hidden'); };
+$('chDie').onclick = () => { socket.emit('betray', false); $('choice').classList.add('hidden'); };
+socket.on('rezopen', () => { rezReady = true; render(); });
+socket.on('reveal', (m) => { if (role) { role.sj = m; render(); } });
+$('rezBtn').onclick = () => { if ($('rtgt').value) { socket.emit('rez', $('rtgt').value); rezReady = false; render(); } };
+$('catchBtn').onclick = () => ($('ctgt').value ? socket.emit('catch', $('ctgt').value) : toast('대상을 고르세요.'));
+$('fenceBtn').onclick = () => socket.emit('fence', +$('fenceSel').value);
+function redraw() { drawMap(); if (!$('mapfull').classList.contains('hidden')) drawMap($('mmf'), true); }
+$('mm').onclick = () => { $('mapfull').classList.remove('hidden'); drawMap($('mmf'), true); };
+$('mapclose').onclick = () => $('mapfull').classList.add('hidden');
+function drawMap(cv = $('mm'), full = false) { // 작은 지도: 내 주변 60m / 전체 지도: 경계선 안 전부
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+  c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, W, H);
+  if (cv === $('mm')) $('mmnote').textContent = !room || !room.started ? '게임이 시작되면 위치가 표시됩니다. (터치하면 전체 지도)' : !myLoc ? '위치 권한을 허용해 주세요.' : '볼 수 있는 사람만 표시됩니다. 터치하면 전체 지도 (삼각형 킬러 · 육각형 생존자)';
+  if (!room) return;
+  const fence = room.fence, marks = room.marks || [], self = locs.find((p) => p.id === me), all = [...locs, ...marks];
+  if (!all.length && !fence) return;
+  let la0, lo0;
+  if (!full && self) { la0 = self.la; lo0 = self.lo; } else if (fence) { la0 = fence.la; lo0 = fence.lo; } else { la0 = all.reduce((s, p) => s + p.la, 0) / all.length; lo0 = all.reduce((s, p) => s + p.lo, 0) / all.length; }
+  const xy = (p) => ({ x: (p.lo - lo0) * 111320 * Math.cos((la0 * Math.PI) / 180), y: -(p.la - la0) * 110540 });
+  const ext = full ? Math.max(30, fence ? fence.m : 0, ...all.map((p) => { const q = xy(p); return Math.max(Math.abs(q.x), Math.abs(q.y)); })) * 1.15 : 60;
+  const Rr = W / 2 - 24, sc = Rr / ext, cx = W / 2, cy = H / 2;
+  const pos = (p) => { const q = xy(p); let dx = q.x * sc, dy = q.y * sc; const d = Math.hypot(dx, dy); if (d > Rr) { dx *= Rr / d; dy *= Rr / d; } return [cx + dx, cy + dy]; };
+  c.strokeStyle = '#242424'; c.lineWidth = 1; [1 / 3, 2 / 3, 1].forEach((f) => { c.beginPath(); c.arc(cx, cy, Rr * f, 0, 7); c.stroke(); });
+  if (fence) { const q = xy(fence); c.strokeStyle = '#e11d2e'; c.lineWidth = 2; c.setLineDash([8, 6]); c.beginPath(); c.arc(cx + q.x * sc, cy + q.y * sc, fence.m * sc, 0, 7); c.stroke(); c.setLineDash([]); } // 경계선
+  c.textAlign = 'center'; c.font = '11px sans-serif';
+  marks.forEach((p) => { const [x, y] = pos(p); if (emb.complete && emb.naturalWidth) c.drawImage(emb, x - 12, y - 12, 24, 24); c.fillStyle = '#ff6679'; c.fillText('리스폰', x, y + 24); }); // 투타임 사망 표식
+  c.font = '12px sans-serif';
+  locs.forEach((p) => {
+    const [x, y] = pos(p), me2 = p.id === me, pl = room.players.find((q) => q.id === p.id) || {};
+    c.fillStyle = pl.dead ? '#555' : p.k ? '#e11d2e' : '#f4f0ed'; c.strokeStyle = me2 ? '#ff6679' : '#000'; c.lineWidth = 2;
+    poly(c, x, y, me2 ? 12 : 9, p.k ? 3 : 6, -Math.PI / 2); c.fill(); c.stroke();
+    c.fillStyle = '#bbb'; c.fillText(me2 ? '나' : String(pl.name || ''), x, y + 24);
+  });
+}
+
+/* ---------- 음성 통화 (WebRTC 메시) ---------- */
+function connect(id, initiator) {
+  if (conns.has(id)) return conns.get(id);
+  const pc = new RTCPeerConnection(ICE), audio = document.createElement('audio');
+  audio.autoplay = true; document.body.append(audio);
+  if (local) local.getTracks().forEach((t) => pc.addTrack(t, local)); else pc.addTransceiver('audio', { direction: 'recvonly' });
+  pc.onicecandidate = (e) => e.candidate && socket.emit('signal', { to: id, data: { candidate: e.candidate } });
+  pc.ontrack = (e) => { audio.srcObject = e.streams[0]; render(); };
+  const c = { pc, audio }; conns.set(id, c);
+  if (initiator) pc.createOffer().then((o) => pc.setLocalDescription(o)).then(() => socket.emit('signal', { to: id, data: { desc: pc.localDescription } }));
+  return c;
+}
+function drop(id) { const c = conns.get(id); if (!c) return; c.pc.close(); c.audio.remove(); conns.delete(id); }
+socket.on('signal', async ({ from, data }) => {
+  const { pc } = connect(from, false);
+  try {
+    if (data.desc) {
+      await pc.setRemoteDescription(data.desc);
+      if (data.desc.type === 'offer') { await pc.setLocalDescription(await pc.createAnswer()); socket.emit('signal', { to: from, data: { desc: pc.localDescription } }); }
+    } else if (data.candidate) await pc.addIceCandidate(data.candidate);
+  } catch (err) { console.warn(err); }
+});
+</script>
+
+</body>
+</html>
